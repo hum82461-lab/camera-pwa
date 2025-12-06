@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera + Location</title></head>
+<body>
+<h2>Capture Photo + Location</h2>
+<video id="v" autoplay playsinline style="width:100%;max-width:360px;"></video><br><br>
+<button id="start">Start Camera</button>
+<button id="cap">Capture</button><br><br>
+<canvas id="c" style="display:none;"></canvas>
+<img id="img" style="width:100%;max-width:360px;display:none;"><br>
+<p id="loc"></p>
+<script>
+let s=null; const v=document.getElementById("v"), c=document.getElementById("c"), img=document.getElementById("img"), loc=document.getElementById("loc");
+document.getElementById("start").onclick=async()=>{ try{ s=await navigator.mediaDevices.getUserMedia({video:true}); v.srcObject=s }catch(e){ alert("Camera error: "+e.message) } };
+document.getElementById("cap").onclick=()=>{ if(!s){alert("Start camera first");return} c.width=v.videoWidth; c.height=v.videoHeight; c.getContext("2d").drawImage(v,0,0); img.src=c.toDataURL("image/jpeg"); img.style.display="block"; navigator.geolocation.getCurrentPosition(p=>{ loc.innerText="Lat: "+p.coords.latitude+"  Lon: "+p.coords.longitude }, e=>loc.innerText="Cannot get location") };
+</script>
+</body>
+</html>
